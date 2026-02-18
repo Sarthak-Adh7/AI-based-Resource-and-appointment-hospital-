@@ -1,6 +1,17 @@
+# Virtual environment
 venv/
+env/
+
+# Python
 __pycache__/
 *.pyc
+
+# Django
 db.sqlite3
-.env
+*.log
+
+# macOS
 .DS_Store
+
+# VS Code
+.vscode/
