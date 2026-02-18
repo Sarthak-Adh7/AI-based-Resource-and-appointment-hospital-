@@ -1,0 +1,23 @@
+<h2>Welcome, {{ patient.user.username }}</h2>
+
+<h3>Your Appointments</h3>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Status</th>
+    </tr>
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.time }}</td>
+        <td>Dr. {{ appointment.doctor.name }}</td>
+        <td>{{ appointment.get_status_display }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No appointments yet.</td></tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'book_appointment' %}">Book New Appointment</a>
